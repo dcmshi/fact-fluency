@@ -32,6 +32,11 @@ function serviceWorker(): Plugin {
 
 export default defineConfig({
   plugins: [react(), serviceWorker()],
+  build: {
+    // Never inline fonts: the server's CSP is `font-src 'self'`, so a data: font
+    // is blocked. Other assets keep Vite's default size limit.
+    assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
+  },
   resolve: {
     alias: {
       '@shared': fileURLToPath(new URL('../shared/src/index.ts', import.meta.url)),
